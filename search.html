@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Skilled Workers | WORKDIN</title>
+    <meta name="description" content="Search and filter local skilled workers by profession, name, and village or town location on WORKDIN.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="brand-mark">
+                    <img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN Logo">
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">WORKDIN</div>
+                    <span data-i18n="brand_tagline">Skilled Hands, Trusted Work</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="primaryNavLinks" aria-label="Main navigation">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="search.html" class="nav-link active"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_search">Find Workers</span></a>
+                <a href="register.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav_register">Register</span></a>
+                <a href="account.html" class="nav-link"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_account">My Account</span></a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span class="lang-label">తెలుగు</span>
+                </button>
+                <span class="free-pill"><i class="fa-solid fa-sparkles"></i> <span data-i18n="free_pill">100% Free</span></span>
+                <a href="register.html" class="btn btn-primary btn-sm btn-desktop-hide" data-i18n="nav_join_worker">Join as Worker</a>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= PAGE BANNER ================= -->
+    <section class="page-banner ambient-bg">
+        <div class="container" style="position:relative; z-index:2;">
+            <span class="hero-badge" style="margin-bottom:12px;">
+                <i class="fa-solid fa-compass"></i> <span data-i18n="search_badge">Worker Discovery</span>
+            </span>
+            <h1 data-i18n="search_title">Find Local Professionals</h1>
+            <p data-i18n="search_desc">Search by worker name, trade, or village/town — then call or message on WhatsApp for free.</p>
+        </div>
+    </section>
+
+    <!-- ================= FILTER PANEL & RESULTS ================= -->
+    <main class="container" style="padding-bottom:64px;">
+        <section class="filter-panel" aria-label="Search and filter workers">
+            <form id="searchFilterForm" class="filter-row">
+                <div class="search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="filterKeyword" data-i18n-placeholder="search_ph_kw" placeholder="Search name, skill, or description...">
+                </div>
+
+                <div class="search-field">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <select id="filterProfession" aria-label="Filter by profession">
+                        <option value="all" data-i18n="search_all_prof">All Professions</option>
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" id="filterLocation" list="locationSuggestions" data-i18n-placeholder="search_ph_loc" placeholder="Filter by village or town...">
+                    <datalist id="locationSuggestions"></datalist>
+                </div>
+
+                <button type="button" id="clearFiltersBtn" class="btn btn-outline">
+                    <i class="fa-solid fa-rotate-left"></i> <span data-i18n="search_btn_reset">Reset</span>
+                </button>
+            </form>
+
+            <div class="shortcut-chips" id="shortcutChips" aria-label="Profession shortcuts">
+                <!-- Populated by search.js -->
+            </div>
+        </section>
+
+        <div class="results-toolbar">
+            <div class="results-count" id="resultsCount" data-i18n="results_loading">Loading workers...</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <label for="sortSelect" style="font-size:13.5px; font-weight:700; color:var(--text-muted);" data-i18n="search_sort_label">Sort by:</label>
+                <select id="sortSelect" class="input-control" style="width:auto; padding:9px 14px; font-size:13.5px;">
+                    <option value="recommended" data-i18n="sort_recommended">Recommended</option>
+                    <option value="rating" data-i18n="sort_rating">Highest Rated</option>
+                    <option value="reviews" data-i18n="sort_reviews">Most Reviewed</option>
+                    <option value="newest" data-i18n="sort_newest">Newest First</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="searchResultsGrid" class="worker-grid">
+            <!-- Skeletons & results populated by search.js -->
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand-logo" style="margin-bottom:12px;">
+                        <div class="brand-mark">
+                            <img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN">
+                        </div>
+                        <div class="brand-text">
+                            <div class="brand-title">WORKDIN</div>
+                            <span data-i18n="brand_tagline">Skilled Hands, Trusted Work</span>
+                        </div>
+                    </a>
+                    <p style="font-size:14px; color:var(--silver); max-width:320px;" data-i18n="footer_desc">
+                        A free local marketplace connecting rural workers, skilled tradespeople, and local customers directly.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_col_market">Marketplace</h4>
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="search.html" data-i18n="nav_search">Find Workers</a>
+                    <a href="register.html" data-i18n="nav_register">Register</a>
+                    <a href="account.html" data-i18n="nav_account">My Account</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_col_trades">Popular Trades</h4>
+                    <a href="search.html?category=Electrician" data-i18n="prof_Electrician">Electrician</a>
+                    <a href="search.html?category=Plumber" data-i18n="prof_Plumber">Plumber</a>
+                    <a href="search.html?category=Carpenter" data-i18n="prof_Carpenter">Carpenter</a>
+                    <a href="search.html?category=Mason" data-i18n="prof_Mason">Mason</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_col_promise">Platform Promise</h4>
+                    <a href="register.html" data-i18n="footer_free_reg">Free Registration</a>
+                    <a href="account.html" data-i18n="footer_edit_anytime">Edit Profile Anytime</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span data-i18n="footer_copy">&copy; 2026 WORKDIN. Free Local Worker Marketplace.</span>
+                <span data-i18n="footer_right">Connecting Communities Directly</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MOBILE BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">Home</span>
+        </a>
+        <a href="search.html" class="active">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="nav_search_short">Search</span>
+        </a>
+        <a href="register.html">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="nav_register">Register</span>
+        </a>
+        <a href="account.html">
+            <i class="fa-solid fa-circle-user"></i>
+            <span data-i18n="nav_account_short">Account</span>
+        </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="search.js"></script>
+</body>
+
+</html>

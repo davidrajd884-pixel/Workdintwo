@@ -2,261 +2,342 @@
 <html lang="en">
 
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>WORKDIN - Skilled Hands, Trusted Work</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORKDIN — Find Skilled Workers Near You | 100% Free Local Marketplace</title>
+    <meta name="description" content="WORKDIN connects rural workers, skilled professionals, and local customers for free. Call or WhatsApp nearby electricians, plumbers, carpenters, masons, and more.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
-
-<header>
-
-<div class="logo">
-
-<img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN Logo">
-
-<div>
-
-<h1>WORKDIN</h1>
-
-<p>Skilled Hands, Trusted Work</p>
-
-</div>
-
-</div>
-
-</header>
-
-
-<!-- ================= HERO ================= -->
-
-<section class="hero">
-
-<div class="overlay">
-
-<h2>Find Skilled Workers Near You</h2>
-
-<p>
-Connect with trusted and verified rural professionals
-</p>
-
-<div class="search-box">
-
-<input
-type="text"
-id="searchInput"
-placeholder="Search by name, profession or location...">
-
-<button id="searchBtn">
-
-<i class="fa-solid fa-magnifying-glass"></i>
-
-Search
-
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ================= CATEGORIES ================= -->
-
-<section class="categories">
-
-<button class="category active"
-data-category="all">
-
-<i class="fa-solid fa-border-all"></i>
-
-<span>All</span>
-
-</button>
-
-<button class="category"
-data-category="Electrician">
-
-⚡
-
-<span>Electrician</span>
-
-</button>
-
-<button class="category"
-data-category="Plumber">
-
-🚰
-
-<span>Plumber</span>
-
-</button>
-
-<button class="category"
-data-category="Carpenter">
-
-🪚
-
-<span>Carpenter</span>
-
-</button>
-
-<button class="category"
-data-category="Mason">
-
-🧱
-
-<span>Mason</span>
-
-</button>
-
-<button class="category"
-data-category="Painter">
-
-🎨
-
-<span>Painter</span>
-
-</button>
-
-<button class="category"
-data-category="Welder">
-
-🔥
-
-<span>Welder</span>
-
-</button>
-
-<button class="category"
-data-category="Mechanic">
-
-🔧
-
-<span>Mechanic</span>
-
-</button>
-
-<button class="category"
-data-category="More">
-
-•••
-
-<span>More</span>
-
-</button>
-
-</section>
-
-
-<!-- ================= WORKERS ================= -->
-
-<section class="workers-section">
-
-<div class="section-title">
-
-<h2>
-
-<i class="fa-solid fa-users"></i>
-
-Available Workers
-
-</h2>
-
-<p>
-
-Find the best professionals for your work
-
-</p>
-
-</div>
-
-
-<div
-id="workerContainer"
-class="worker-grid">
-
-<!-- JavaScript will generate workers here -->
-
-</div>
-
-</section>
-
-
-<!-- ================= EMPTY STATE ================= -->
-
-<template id="emptyState">
-
-<div class="empty">
-
-<i class="fa-solid fa-user-slash"></i>
-
-<h3>
-
-No Workers Registered
-
-</h3>
-
-<p>
-
-Register the first worker to see profiles here.
-
-</p>
-
-<a href="register.html">
-
-<button>
-
-Register Worker
-
-</button>
-
-</a>
-
-</div>
-
-</template>
-
-
-<!-- ================= FOOTER NAV ================= -->
-
-<nav class="bottom-nav">
-
-<a
-href="index.html"
-class="active">
-
-<i class="fa-solid fa-house"></i>
-
-<span>Home</span>
-
-</a>
-
-<a href="register.html">
-
-<i class="fa-solid fa-user-plus"></i>
-
-<span>Register Worker</span>
-
-</a>
-
-</nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="app.js"></script>
-
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="brand-mark">
+                    <img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN Logo">
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">WORKDIN</div>
+                    <span data-i18n="brand_tagline">Skilled Hands, Trusted Work</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="primaryNavLinks" aria-label="Main navigation">
+                <a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="search.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_search">Find Workers</span></a>
+                <a href="register.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav_register">Register</span></a>
+                <a href="account.html" class="nav-link"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_account">My Account</span></a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span class="lang-label">తెలుగు</span>
+                </button>
+                <span class="free-pill"><i class="fa-solid fa-sparkles"></i> <span data-i18n="free_pill">100% Free</span></span>
+                <a href="register.html" class="btn btn-primary btn-sm btn-desktop-hide" data-i18n="nav_join_worker">Join as Worker</a>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero-section ambient-bg">
+        <div class="hero-backdrop-art" aria-hidden="true"></div>
+        <div class="container hero-grid">
+            <div class="hero-badge">
+                <i class="fa-solid fa-handshake-angle"></i>
+                <span data-i18n="hero_badge">100% Free Platform • Zero Middlemen • Direct Call &amp; WhatsApp</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span data-i18n="hero_title_1">Find Skilled Workers</span>
+                <span class="text-gradient" data-i18n="hero_title_2">Near You.</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                WORKDIN helps local households and rural communities discover nearby electricians, plumbers, masons, carpenters, and skilled professionals — completely free for workers and customers.
+            </p>
+
+            <form id="heroSearchForm" class="hero-search-form" action="search.html" method="get">
+                <div class="search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        name="q"
+                        data-i18n-placeholder="hero_ph_search"
+                        placeholder="Search worker name or skill (e.g. Electrician, Mason)"
+                        aria-label="Search worker or profession">
+                </div>
+                <div class="search-field">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input
+                        type="text"
+                        id="locationInput"
+                        name="location"
+                        data-i18n-placeholder="hero_ph_location"
+                        placeholder="Village, town, or area..."
+                        aria-label="Search by location">
+                </div>
+                <button type="submit" id="searchBtn" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span data-i18n="hero_btn_search">Search Workers</span>
+                </button>
+            </form>
+
+            <div class="hero-cta-row">
+                <a href="search.html" class="btn btn-accent">
+                    <i class="fa-solid fa-compass"></i> <span data-i18n="hero_btn_browse">Browse All Workers</span>
+                </a>
+                <a href="register.html" class="btn btn-glass">
+                    <i class="fa-solid fa-user-plus"></i> <span data-i18n="hero_btn_register">Register Free as a Worker</span>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <i class="fa-solid fa-indian-rupee-sign" style="color:var(--gold-bright);"></i>
+                    <span><strong>₹0</strong> <span data-i18n="stat_zero_fee">Commission or Fees</span></span>
+                </div>
+                <div class="hero-stat">
+                    <i class="fa-solid fa-users" style="color:var(--gold-bright);"></i>
+                    <span><strong id="liveWorkerCount">--</strong> <span data-i18n="stat_registered">Registered Workers</span></span>
+                </div>
+                <div class="hero-stat">
+                    <i class="fa-solid fa-phone-volume" style="color:var(--gold-bright);"></i>
+                    <span><strong data-i18n="stat_direct_bold">Direct</strong> <span data-i18n="stat_direct">Phone &amp; WhatsApp</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROFESSION CATEGORY GRID ================= -->
+    <section class="category-strip-wrap">
+        <div class="container">
+            <div id="categoryGrid" class="category-grid" aria-label="Profession Categories">
+                <button type="button" class="category-card active" data-category="all">
+                    <div class="category-icon"><i class="fa-solid fa-border-all"></i></div>
+                    <span class="category-name" data-i18n="cat_all">All Skills</span>
+                </button>
+                <button type="button" class="category-card" data-category="Electrician">
+                    <div class="category-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <span class="category-name" data-i18n="prof_Electrician">Electrician</span>
+                </button>
+                <button type="button" class="category-card" data-category="Plumber">
+                    <div class="category-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                    <span class="category-name" data-i18n="prof_Plumber">Plumber</span>
+                </button>
+                <button type="button" class="category-card" data-category="Carpenter">
+                    <div class="category-icon"><i class="fa-solid fa-hammer"></i></div>
+                    <span class="category-name" data-i18n="prof_Carpenter">Carpenter</span>
+                </button>
+                <button type="button" class="category-card" data-category="Mason">
+                    <div class="category-icon"><i class="fa-solid fa-trowel-bricks"></i></div>
+                    <span class="category-name" data-i18n="prof_Mason">Mason</span>
+                </button>
+                <button type="button" class="category-card" data-category="Painter">
+                    <div class="category-icon"><i class="fa-solid fa-paint-roller"></i></div>
+                    <span class="category-name" data-i18n="prof_Painter">Painter</span>
+                </button>
+                <button type="button" class="category-card" data-category="Welder">
+                    <div class="category-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <span class="category-name" data-i18n="prof_Welder">Welder</span>
+                </button>
+                <button type="button" class="category-card" data-category="Mechanic">
+                    <div class="category-icon"><i class="fa-solid fa-wrench"></i></div>
+                    <span class="category-name" data-i18n="prof_Mechanic">Mechanic</span>
+                </button>
+                <a href="search.html" class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-arrow-right"></i></div>
+                    <span class="category-name" data-i18n="cat_more">All Categories</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURED WORKERS ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow"><i class="fa-solid fa-star"></i> <span data-i18n="featured_eyebrow">Community Professionals</span></span>
+                    <h2 class="section-title" id="featuredHeading" data-i18n="featured_title">Featured Skilled Workers</h2>
+                    <p class="section-desc" data-i18n="featured_desc">Real profiles registered on WORKDIN. Call or message them directly with zero booking fees.</p>
+                </div>
+                <a href="search.html" class="btn btn-outline">
+                    <span data-i18n="btn_explore_all">Explore All Workers</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div id="workerContainer" class="worker-grid">
+                <!-- Skeletons & real workers loaded by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW WORKDIN WORKS ================= -->
+    <section class="section" style="background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow"><i class="fa-solid fa-bolt"></i> <span data-i18n="how_eyebrow">Simple Process</span></span>
+                    <h2 class="section-title" data-i18n="how_title">How WORKDIN Works</h2>
+                    <p class="section-desc" data-i18n="how_desc">Built so anyone in a village, town, or city can hire or get hired in under a minute.</p>
+                </div>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <div class="step-num">1</div>
+                    <h3 data-i18n="step1_title">Search Skill &amp; Location</h3>
+                    <p data-i18n="step1_desc">Enter the service you need and your village or town name, or tap any profession shortcut to browse nearby workers.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-num">2</div>
+                    <h3 data-i18n="step2_title">Review Profiles &amp; Photos</h3>
+                    <p data-i18n="step2_desc">Check real ratings, previous work photos uploaded by the worker, and honest customer feedback before reaching out.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-num">3</div>
+                    <h3 data-i18n="step3_title">Call or WhatsApp Free</h3>
+                    <p data-i18n="step3_desc">Contact the worker directly by phone or WhatsApp. No login required for customers and zero platform charges ever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRUST & COMMUNITY ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="trust-banner reveal">
+                <div>
+                    <span class="hero-badge" style="margin-bottom:14px;">
+                        <i class="fa-solid fa-heart"></i> <span data-i18n="trust_badge">Built for Rural &amp; Local Communities</span>
+                    </span>
+                    <h2 style="font-size: clamp(23px, 3.2vw, 35px); font-weight:800; line-height:1.22; margin-bottom:12px;" data-i18n="trust_title">
+                        Empowering Skilled Workers to Earn Directly Without Middlemen
+                    </h2>
+                    <p style="color:var(--silver); font-size:15.5px; margin-bottom:22px;" data-i18n="trust_desc">
+                        Whether you are an experienced mason in a village or an electrician in town, create your free profile in two minutes and start receiving direct calls from customers near you.
+                    </p>
+                    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                        <a href="register.html" class="btn btn-primary">
+                            <i class="fa-solid fa-user-plus"></i> <span data-i18n="trust_cta_reg">Create Free Worker Profile</span>
+                        </a>
+                        <a href="account.html" class="btn btn-glass">
+                            <i class="fa-solid fa-sliders"></i> <span data-i18n="trust_cta_acct">Manage My Account</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="trust-points">
+                    <div class="trust-item">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <h4 data-i18n="trust_p1_t">100% Free Forever</h4>
+                        <p data-i18n="trust_p1_d">No registration fee, no lead charges, and no hidden cuts.</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h4 data-i18n="trust_p2_t">Real Community Ratings</h4>
+                        <p data-i18n="trust_p2_d">Authentic customer reviews help great workers stand out.</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fa-solid fa-images"></i>
+                        <h4 data-i18n="trust_p3_t">Work Photo Proof</h4>
+                        <p data-i18n="trust_p3_d">Workers showcase photos of their real completed projects.</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <h4 data-i18n="trust_p4_t">Fast on Any Phone</h4>
+                        <p data-i18n="trust_p4_d">Lightweight mobile-first pages designed for everyday Android phones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand-logo" style="margin-bottom:12px;">
+                        <div class="brand-mark">
+                            <img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN">
+                        </div>
+                        <div class="brand-text">
+                            <div class="brand-title">WORKDIN</div>
+                            <span data-i18n="brand_tagline">Skilled Hands, Trusted Work</span>
+                        </div>
+                    </a>
+                    <p style="font-size:14px; color:var(--silver); max-width:320px;" data-i18n="footer_desc">
+                        A free local marketplace connecting rural workers, skilled tradespeople, and local customers directly.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_col_market">Marketplace</h4>
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="search.html" data-i18n="nav_search">Find Workers</a>
+                    <a href="register.html" data-i18n="nav_register">Register as Worker</a>
+                    <a href="account.html" data-i18n="nav_account">My Account</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_col_trades">Popular Trades</h4>
+                    <a href="search.html?category=Electrician" data-i18n="prof_Electrician">Electrician</a>
+                    <a href="search.html?category=Plumber" data-i18n="prof_Plumber">Plumber</a>
+                    <a href="search.html?category=Carpenter" data-i18n="prof_Carpenter">Carpenter</a>
+                    <a href="search.html?category=Mason" data-i18n="prof_Mason">Mason</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_col_promise">Platform Promise</h4>
+                    <a href="register.html" data-i18n="footer_free_reg">Free Registration</a>
+                    <a href="search.html" data-i18n="footer_direct_contact">Direct Call &amp; WhatsApp</a>
+                    <a href="account.html" data-i18n="footer_edit_anytime">Edit Profile Anytime</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span data-i18n="footer_copy">&copy; 2026 WORKDIN. Free Local Worker Marketplace.</span>
+                <span data-i18n="footer_right">Connecting Communities Directly</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MOBILE BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html" class="active">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">Home</span>
+        </a>
+        <a href="search.html">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="nav_search_short">Search</span>
+        </a>
+        <a href="register.html">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="nav_register">Register</span>
+        </a>
+        <a href="account.html">
+            <i class="fa-solid fa-circle-user"></i>
+            <span data-i18n="nav_account_short">Account</span>
+        </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
 </body>
 
 </html>

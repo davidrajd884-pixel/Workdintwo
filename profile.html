@@ -2,613 +2,386 @@
 <html lang="en">
 
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>WORKDIN | Worker Profile</title>
-
-<link rel="stylesheet" href="profile.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Profile | WORKDIN</title>
+    <meta name="description" content="View worker profile, contact details, previous work gallery, and customer reviews on WORKDIN.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- ================= HEADER ================= -->
-
-<header class="top-header">
-
-<div class="logo">
-
-<img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg">
-
-<div>
-
-<h1>WORKDIN</h1>
-
-<p>Skilled Hands, Trusted Work</p>
-
-</div>
-
-</div>
-
-</header>
-
-<!-- ================= MAIN ================= -->
-
-<main class="profile-container">
-
-<!-- ================= PROFILE CARD ================= -->
-
-<section class="profile-card">
-
-<div class="profile-left">
-
-<img
-id="profileImage"
-src="images/default-profile.png"
-class="profile-photo">
-
-</div>
-
-<div class="profile-right">
-
-<div class="top-row">
-
-<div>
-
-<h1 id="workerName">
-
-Worker Name
-
-</h1>
-
-<div class="badges">
-
-<div
-id="verifiedBadge"
-class="verified-badge"
-style="display:none;">
-
-<i class="fa-solid fa-circle-check"></i>
-
-Verified
-
-</div>
-
-</div>
-
-</div>
-
-<div class="action-buttons">
-
-<button id="editBtn">
-
-<i class="fa-solid fa-pen"></i>
-
-Edit Profile
-
-</button>
-
-<button id="deleteBtn">
-
-<i class="fa-solid fa-trash"></i>
-
-Delete Profile
-
-</button>
-
-</div>
-
-</div>
-
-<!-- ================= PROFESSION ================= -->
-
-<div class="profession-box">
-
-<i class="fa-solid fa-screwdriver-wrench"></i>
-
-<span id="workerProfession">
-
-Profession
-
-</span>
-
-</div>
-
-<!-- ================= LOCATION ================= -->
-
-<div class="info-row">
-
-<i class="fa-solid fa-location-dot"></i>
-
-<span id="workerLocation">
-
-Location
-
-</span>
-
-</div>
-
-<!-- ================= PHONE ================= -->
-
-<div class="info-row">
-
-<i class="fa-solid fa-phone"></i>
-
-<a id="workerPhone"></a>
-
-</div>
-
-<!-- ================= WHATSAPP ================= -->
-
-<div class="info-row">
-
-<i class="fa-brands fa-whatsapp"></i>
-
-<a
-id="workerWhatsapp"
-target="_blank">
-
-WhatsApp
-
-</a>
-
-</div>
-
-<!-- ================= STATS ================= -->
-
-<div class="stats-row">
-
-<div class="rating-box">
-
-<i class="fa-solid fa-star"></i>
-
-<span id="workerRating">
-
-0.0
-
-</span>
-
-<span id="reviewCount">
-
-(0 Reviews)
-
-</span>
-
-</div>
-
-<div class="jobs-box">
-
-<i class="fa-solid fa-briefcase"></i>
-
-<span id="jobsCompleted">
-
-0+
-
-</span>
-
-Jobs Completed
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-<!-- ================= ABOUT ================= -->
-
-<section class="card">
-
-<div class="section-title">
-
-<i class="fa-regular fa-address-card"></i>
-
-<h2>About Me</h2>
-
-</div>
-
-<p id="workerAbout">
-
-No description available.
-
-</p>
-
-</section>
-
-<!-- ================= PREVIOUS WORK ================= -->
-
-<section class="card">
-
-<div class="section-title">
-
-<i class="fa-regular fa-images"></i>
-
-<h2>Previous Work</h2>
-
-</div>
-
-<div
-id="gallery"
-class="gallery-grid">
-
-<!-- Images will be loaded from profile.js -->
-
-</div>
-
-<div class="upload-area">
-
-<label
-for="galleryInput"
-class="upload-box">
-
-<i class="fa-solid fa-cloud-arrow-up"></i>
-
-<h3>Upload More Photos</h3>
-
-<p>JPG, PNG or JPEG (Max. 5 MB)</p>
-
-</label>
-
-<input
-type="file"
-id="galleryInput"
-accept="image/*"
-multiple
-hidden>
-
-</div>
-
-</section>
-
-<!-- ================= IMAGE PREVIEW MODAL ================= -->
-
-<div
-id="imageModal"
-class="image-modal">
-
-<span id="closeImage">
-
-&times;
-
-</span>
-
-<img
-id="previewImage"
-class="preview-image">
-
-</div>
-<!-- ================= REVIEWS ================= -->
-
-<section class="card">
-
-    <div class="section-title">
-
-        <i class="fa-solid fa-star"></i>
-
-        <h2>Ratings & Reviews</h2>
-
-    </div>
-
-    <div class="review-layout">
-
-        <!-- Rating Summary -->
-
-        <div class="rating-summary">
-
-            <h1 id="workerRating">0.0</h1>
-
-            <div id="ratingStars" class="rating-stars">
-                ⭐⭐⭐⭐⭐
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="brand-mark">
+                    <img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN Logo">
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">WORKDIN</div>
+                    <span data-i18n="brand_tagline">Skilled Hands, Trusted Work</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="primaryNavLinks" aria-label="Main navigation">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="search.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_search">Find Workers</span></a>
+                <a href="register.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav_register">Register</span></a>
+                <a href="account.html" class="nav-link"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_account">My Account</span></a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span class="lang-label">తెలుగు</span>
+                </button>
+                <a href="search.html" class="btn btn-glass btn-sm btn-desktop-hide"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="nav_back_search">Back to Search</span></a>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
+        </div>
+    </header>
 
-            <p>
-                <span id="reviewCount">0</span> Reviews
+    <!-- ================= TOP BANNER ================= -->
+    <section class="page-banner ambient-bg" style="padding-bottom:60px;">
+        <div class="container" style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+                <a href="search.html" style="display:inline-flex; align-items:center; gap:7px; color:var(--gold-bright); font-size:14px; font-weight:700; margin-bottom:8px;">
+                    <i class="fa-solid fa-arrow-left"></i> <span data-i18n="profile_all_workers">All Workers</span>
+                </a>
+                <h1 style="font-size:clamp(22px, 3vw, 30px);" data-i18n="profile_title">Worker Profile</h1>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="editBtn" class="btn btn-glass btn-sm">
+                    <i class="fa-solid fa-pen"></i> <span data-i18n="profile_edit">Edit Profile</span>
+                </button>
+                <button type="button" id="deleteBtn" class="btn btn-danger btn-sm">
+                    <i class="fa-solid fa-trash"></i> <span data-i18n="profile_delete">Delete</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAIN PROFILE CONTENT ================= -->
+    <main class="container" style="padding-bottom:64px; display:flex; flex-direction:column; gap:24px;">
+
+        <!-- PROFILE HERO CARD -->
+        <section class="profile-hero-card">
+            <img id="profileImage" src="" alt="Worker Profile Photo" class="profile-avatar-lg">
+
+            <div style="min-width:0;">
+                <div class="profile-header-top">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <h2 id="workerName" class="profile-name">Loading...</h2>
+                            <span id="verifiedBadge" class="verified-chip-dark" style="display:none;">
+                                <i class="fa-solid fa-circle-check"></i> <span data-i18n="card_verified_worker">Verified Worker</span>
+                            </span>
+                        </div>
+                        <div class="profession-badge-light" style="margin-top:10px; font-size:14px; padding:6px 14px;">
+                            <i class="fa-solid fa-screwdriver-wrench" id="professionIcon"></i>
+                            <span id="workerProfession">Profession</span>
+                        </div>
+                    </div>
+
+                    <a href="account.html" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-sliders"></i> <span data-i18n="nav_account">My Account</span>
+                    </a>
+                </div>
+
+                <div class="profile-info-pills">
+                    <span class="info-pill">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="workerLocation">Location</span>
+                    </span>
+                    <a id="workerPhone" class="info-pill" href="#">
+                        <i class="fa-solid fa-phone"></i>
+                        <span id="workerPhoneText">--</span>
+                    </a>
+                    <a id="workerWhatsappLink" class="info-pill" href="#" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-whatsapp" style="color:var(--green);"></i>
+                        <span id="workerWhatsappText">WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="profile-stats-grid">
+                    <div class="stat-tile">
+                        <strong id="workerRatingStat">0.0</strong>
+                        <span id="reviewCountStat">0 Reviews</span>
+                    </div>
+                    <div class="stat-tile">
+                        <strong id="jobsCompleted">0+</strong>
+                        <span data-i18n="profile_jobs_completed">Jobs Completed</span>
+                    </div>
+                    <div class="stat-tile">
+                        <strong data-i18n="profile_free_label">Free</strong>
+                        <span data-i18n="profile_direct_contact">Direct Contact</span>
+                    </div>
+                </div>
+
+                <div class="profile-cta-bar">
+                    <a id="ctaCallBtn" href="#" class="btn btn-primary">
+                        <i class="fa-solid fa-phone"></i> <span data-i18n="profile_cta_call">Call Worker Now</span>
+                    </a>
+                    <a id="workerWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="border-width:1.5px;">
+                        <i class="fa-brands fa-whatsapp"></i> <span data-i18n="profile_cta_wa">Chat on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="panel-card reveal">
+            <div class="section-header" style="margin-bottom:14px;">
+                <div>
+                    <span class="section-eyebrow"><i class="fa-regular fa-address-card"></i> <span data-i18n="profile_about_eyebrow">Experience &amp; Skills</span></span>
+                    <h2 class="section-title" style="font-size:22px;" data-i18n="profile_about_title">About This Worker</h2>
+                </div>
+            </div>
+            <p id="workerAbout" style="color:var(--text-muted); font-size:15.5px; line-height:1.8;">
+                No description provided yet.
             </p>
+        </section>
 
-            <div class="rating-bars">
-
-                <div class="bar-row">
-                    <span>5 ★</span>
-                    <div class="bar">
-                        <div id="bar5" class="fill"></div>
-                    </div>
+        <!-- PREVIOUS WORK GALLERY -->
+        <section class="panel-card reveal">
+            <div class="section-header" style="margin-bottom:16px;">
+                <div>
+                    <span class="section-eyebrow"><i class="fa-regular fa-images"></i> <span data-i18n="profile_gallery_eyebrow">Work Portfolio</span></span>
+                    <h2 class="section-title" style="font-size:22px;" data-i18n="profile_gallery_title">Previous Work Gallery</h2>
                 </div>
-
-                <div class="bar-row">
-                    <span>4 ★</span>
-                    <div class="bar">
-                        <div id="bar4" class="fill"></div>
-                    </div>
-                </div>
-
-                <div class="bar-row">
-                    <span>3 ★</span>
-                    <div class="bar">
-                        <div id="bar3" class="fill"></div>
-                    </div>
-                </div>
-
-                <div class="bar-row">
-                    <span>2 ★</span>
-                    <div class="bar">
-                        <div id="bar2" class="fill"></div>
-                    </div>
-                </div>
-
-                <div class="bar-row">
-                    <span>1 ★</span>
-                    <div class="bar">
-                        <div id="bar1" class="fill"></div>
-                    </div>
-                </div>
-
             </div>
 
-        </div>
+            <div id="gallery" class="gallery-grid">
+                <!-- Loaded by profile.js -->
+            </div>
 
-        <!-- Reviews List -->
+            <div class="upload-dropzone-wrap">
+                <label for="galleryInput" class="upload-dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <strong style="font-size:16px; color:var(--black);" data-i18n="profile_gallery_upload">Upload Previous Work Photos</strong>
+                    <span class="field-hint" data-i18n="profile_gallery_hint">JPG, PNG, or WEBP — tap to add photos to this portfolio</span>
+                </label>
+                <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+            </div>
+        </section>
 
-        <div
-            id="reviewsContainer"
-            class="reviews-list">
+        <!-- RATINGS & CUSTOMER REVIEWS -->
+        <section class="panel-card reveal">
+            <div class="section-header" style="margin-bottom:20px;">
+                <div>
+                    <span class="section-eyebrow"><i class="fa-solid fa-star"></i> <span data-i18n="profile_reviews_eyebrow">Verified Feedback</span></span>
+                    <h2 class="section-title" style="font-size:22px;" data-i18n="profile_reviews_title">Ratings &amp; Customer Reviews</h2>
+                </div>
+            </div>
 
-            <!-- Reviews will be loaded here by profile.js -->
+            <div class="reviews-layout">
+                <div class="rating-summary-box">
+                    <div id="workerRatingSummary" class="rating-big">0.0</div>
+                    <div id="ratingStars" style="color:var(--gold); font-size:18px; margin:8px 0;">
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <p id="reviewCountSummary" style="font-size:14px; color:var(--text-muted); font-weight:600;">0 Reviews</p>
 
-        </div>
+                    <div class="rating-bars">
+                        <div class="bar-row"><span>5 ★</span><div class="bar-track"><div id="bar5" class="bar-fill"></div></div></div>
+                        <div class="bar-row"><span>4 ★</span><div class="bar-track"><div id="bar4" class="bar-fill"></div></div></div>
+                        <div class="bar-row"><span>3 ★</span><div class="bar-track"><div id="bar3" class="bar-fill"></div></div></div>
+                        <div class="bar-row"><span>2 ★</span><div class="bar-track"><div id="bar2" class="bar-fill"></div></div></div>
+                        <div class="bar-row"><span>1 ★</span><div class="bar-track"><div id="bar1" class="bar-fill"></div></div></div>
+                    </div>
+                </div>
 
+                <div id="reviewsContainer" class="review-list">
+                    <!-- Loaded by profile.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- WRITE A REVIEW -->
+        <section class="panel-card reveal">
+            <div class="section-header" style="margin-bottom:18px;">
+                <div>
+                    <span class="section-eyebrow"><i class="fa-solid fa-pen"></i> <span data-i18n="profile_write_eyebrow">Share Feedback</span></span>
+                    <h2 class="section-title" style="font-size:22px;" data-i18n="profile_write_title">Write a Review</h2>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="reviewerName" data-i18n="profile_rev_name">Your Name (Optional)</label>
+                    <input type="text" id="reviewerName" class="input-control" data-i18n-placeholder="profile_rev_name_ph" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="rating" data-i18n="profile_rev_rating">Your Rating</label>
+                    <select id="rating" class="input-control">
+                        <option value="5" data-i18n="profile_rate_5">5 Stars — Excellent Work</option>
+                        <option value="4" data-i18n="profile_rate_4">4 Stars — Very Good</option>
+                        <option value="3" data-i18n="profile_rate_3">3 Stars — Good</option>
+                        <option value="2" data-i18n="profile_rate_2">2 Stars — Fair</option>
+                        <option value="1" data-i18n="profile_rate_1">1 Star — Poor</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reviewText"><span data-i18n="profile_rev_exp">Your Experience</span> <span class="req">*</span></label>
+                <textarea id="reviewText" rows="4" class="input-control" data-i18n-placeholder="profile_rev_exp_ph" placeholder="How was the worker's quality, punctuality, and pricing?"></textarea>
+            </div>
+
+            <button type="button" id="addReview" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> <span data-i18n="profile_rev_submit">Submit Review</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- ================= IMAGE LIGHTBOX ================= -->
+    <div id="imageModal" class="image-lightbox" role="dialog" aria-modal="true" aria-label="Work Photo Preview">
+        <button type="button" id="closeImage" class="lightbox-close" aria-label="Close Preview">&times;</button>
+        <img id="previewImage" src="" alt="Worker Previous Work">
     </div>
 
-</section>
-
-<!-- ================= WRITE REVIEW ================= -->
-
-<section class="card">
-
-    <div class="section-title">
-
-        <i class="fa-solid fa-pen"></i>
-
-        <h2>Write a Review</h2>
-
+    <!-- ================= PASSWORD MODAL ================= -->
+    <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 style="font-size:20px; font-weight:800; color:var(--black); display:flex; align-items:center; gap:9px;">
+                    <i class="fa-solid fa-lock" style="color:var(--gold-deep);"></i> <span data-i18n="modal_pwd_title">Verify Profile Password</span>
+                </h3>
+                <button type="button" id="cancelPassword" class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:16px;" data-i18n="modal_pwd_desc">
+                Enter the password created when registering this worker profile.
+            </p>
+            <div class="form-group">
+                <label for="profilePassword" data-i18n="modal_pwd_label">Profile Password</label>
+                <input type="password" id="profilePassword" class="input-control" data-i18n-placeholder="modal_pwd_ph" placeholder="Enter your password">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" id="cancelPasswordBtn" class="btn btn-outline btn-sm" data-i18n="modal_cancel">Cancel</button>
+                <button type="button" id="verifyPassword" class="btn btn-primary btn-sm" data-i18n="modal_verify">Verify &amp; Continue</button>
+            </div>
+        </div>
     </div>
 
-    <div class="review-form">
+    <!-- ================= EDIT PROFILE MODAL ================= -->
+    <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card wide">
+            <div class="modal-head">
+                <h3 style="font-size:20px; font-weight:800; color:var(--black); display:flex; align-items:center; gap:9px;">
+                    <i class="fa-solid fa-user-pen" style="color:var(--gold-deep);"></i> <span data-i18n="modal_edit_title">Edit Worker Profile</span>
+                </h3>
+                <button type="button" id="closeModal" class="modal-close" aria-label="Close">&times;</button>
+            </div>
 
-        <label>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="editName" data-i18n="lbl_fullname">Full Name</label>
+                    <input type="text" id="editName" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="editProfession" data-i18n="lbl_profession">Profession</label>
+                    <input type="text" id="editProfession" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="editPhone" data-i18n="lbl_phone">Mobile Number</label>
+                    <input type="tel" id="editPhone" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="editWhatsapp" data-i18n="lbl_whatsapp">WhatsApp Number</label>
+                    <input type="tel" id="editWhatsapp" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="editLocation" data-i18n="lbl_location">Village / Town</label>
+                    <input type="text" id="editLocation" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="editJobsCompleted" data-i18n="lbl_jobs_completed">Jobs Completed</label>
+                    <input type="number" id="editJobsCompleted" class="input-control" min="0">
+                </div>
+            </div>
 
-            Your Rating
+            <div class="form-group">
+                <label for="editAbout" data-i18n="lbl_about">About Yourself</label>
+                <textarea id="editAbout" rows="4" class="input-control"></textarea>
+            </div>
 
-        </label>
-
-        <select id="rating">
-
-            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
-            <option value="4">⭐⭐⭐⭐ Very Good</option>
-            <option value="3">⭐⭐⭐ Good</option>
-            <option value="2">⭐⭐ Fair</option>
-            <option value="1">⭐ Poor</option>
-
-        </select>
-
-        <textarea
-            id="reviewText"
-            rows="5"
-            placeholder="Share your experience with this worker..."></textarea>
-
-        <button id="addReview">
-
-            <i class="fa-solid fa-paper-plane"></i>
-
-            Submit Review
-
-        </button>
-
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" id="closeModalBtn" class="btn btn-outline btn-sm" data-i18n="modal_cancel">Cancel</button>
+                <button type="button" id="saveEdit" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="modal_save">Save Changes</span>
+                </button>
+            </div>
+        </div>
     </div>
 
-</section>
-<!-- ================= PASSWORD MODAL ================= -->
-
-<div id="passwordModal" class="modal">
-
-    <div class="modal-box">
-
-        <div class="modal-header">
-
-            <i class="fa-solid fa-lock"></i>
-
-            <h2>Verify Password</h2>
-
+    <!-- ================= DELETE MODAL ================= -->
+    <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 style="font-size:20px; font-weight:800; color:var(--red); display:flex; align-items:center; gap:9px;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="modal_del_title">Delete Profile</span>
+                </h3>
+                <button type="button" id="cancelDelete" class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <p style="color:var(--text-muted); font-size:15px; margin-bottom:20px;" data-i18n="modal_del_desc">
+                Are you sure you want to permanently delete this worker profile? This action cannot be undone.
+            </p>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" id="cancelDeleteBtn" class="btn btn-outline btn-sm" data-i18n="modal_cancel">Cancel</button>
+                <button type="button" id="confirmDelete" class="btn btn-danger btn-sm" data-i18n="modal_del_confirm">Delete Permanently</button>
+            </div>
         </div>
-
-        <p>
-
-            Enter your profile password to continue.
-
-        </p>
-
-        <input
-            type="password"
-            id="profilePassword"
-            placeholder="Enter Password">
-
-        <div class="modal-buttons">
-
-            <button id="cancelPassword">
-
-                Cancel
-
-            </button>
-
-            <button id="verifyPassword">
-
-                Verify
-
-            </button>
-
-        </div>
-
     </div>
 
-</div>
-
-<!-- ================= EDIT PROFILE MODAL ================= -->
-
-<div id="editModal" class="modal">
-
-    <div class="modal-box large">
-
-        <div class="modal-header">
-
-            <i class="fa-solid fa-user-pen"></i>
-
-            <h2>Edit Profile</h2>
-
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span data-i18n="footer_copy">&copy; 2026 WORKDIN. Free Local Worker Marketplace.</span>
+                <div style="display:flex; gap:18px;">
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="search.html" data-i18n="nav_search">Find Workers</a>
+                    <a href="register.html" data-i18n="nav_register">Register</a>
+                    <a href="account.html" data-i18n="nav_account">My Account</a>
+                </div>
+            </div>
         </div>
+    </footer>
 
-        <div class="form-grid">
+    <!-- ================= MOBILE BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">Home</span>
+        </a>
+        <a href="search.html">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="nav_search_short">Search</span>
+        </a>
+        <a href="register.html">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="nav_register">Register</span>
+        </a>
+        <a href="account.html">
+            <i class="fa-solid fa-circle-user"></i>
+            <span data-i18n="nav_account_short">Account</span>
+        </a>
+    </nav>
 
-            <input
-                type="text"
-                id="editName"
-                placeholder="Full Name">
-
-            <input
-                type="text"
-                id="editProfession"
-                placeholder="Profession">
-
-            <input
-                type="text"
-                id="editPhone"
-                placeholder="Phone Number">
-
-            <input
-                type="text"
-                id="editWhatsapp"
-                placeholder="WhatsApp Number">
-
-            <input
-                type="text"
-                id="editLocation"
-                placeholder="Location">
-
-            <input
-                type="number"
-                id="editJobsCompleted"
-                placeholder="Jobs Completed">
-
-        </div>
-
-        <textarea
-            id="editAbout"
-            rows="6"
-            placeholder="About Yourself"></textarea>
-
-        <div class="modal-buttons">
-
-            <button id="closeModal">
-
-                Cancel
-
-            </button>
-
-            <button id="saveEdit">
-
-                Save Changes
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- ================= DELETE MODAL ================= -->
-
-<div id="deleteModal" class="modal">
-
-    <div class="modal-box">
-
-        <div class="modal-header">
-
-            <i class="fa-solid fa-triangle-exclamation"></i>
-
-            <h2>Delete Profile</h2>
-
-        </div>
-
-        <p>
-
-            Are you sure you want to permanently delete this worker profile?
-
-        </p>
-
-        <div class="modal-buttons">
-
-            <button id="cancelDelete">
-
-                Cancel
-
-            </button>
-
-            <button id="confirmDelete">
-
-                Delete
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- ================= BOTTOM NAVIGATION ================= -->
-
-<nav class="bottom-nav">
-
-    <a href="index.html">
-
-        <i class="fa-solid fa-house"></i>
-
-        <span>Home</span>
-
-    </a>
-
-    <a href="register.html">
-
-        <i class="fa-solid fa-user-plus"></i>
-
-        <span>Register</span>
-
-    </a>
-
-    <a href="profile.html" class="active">
-
-        <i class="fa-solid fa-user"></i>
-
-        <span>Profile</span>
-
-    </a>
-
-</nav>
-
-<!-- ================= SCRIPTS ================= -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script src="supabase.js"></script>
-
-<script src="profile.js"></script>
-
-</main>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="profile.js"></script>
 </body>
 
 </html>

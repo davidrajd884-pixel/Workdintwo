@@ -1,17 +1,21 @@
-// ===============================
-// WORKDIN - app.js
-// ===============================
+// =========================================================
+// WORKDIN — Home Page Logic (app.js)
+// =========================================================
 
-// Load workers
-let workers = [];
+let allWorkers = [];
+let activeCategory = "all";
+let workersLoaded = false;
 
 const workerContainer = document.getElementById("workerContainer");
-const emptyTemplate = document.getElementById("emptyState");
+const liveWorkerCount = document.getElementById("liveWorkerCount");
+const featuredHeading = document.getElementById("featuredHeading");
+const heroSearchForm = document.getElementById("heroSearchForm");
 const searchInput = document.getElementById("searchInput");
-const searchBtn = document.getElementById("searchBtn");
-const categoryButtons = document.querySelectorAll(".category");
+const locationInput = document.getElementById("locationInput");
+const categoryCards = document.querySelectorAll("#categoryGrid .category-card[data-category]");
 
 async function loadWorkers() {
+    renderSkeletonCards(workerContainer, 6);
 
     const { data, error } = await db
         .from("workers")
@@ -20,230 +24,114 @@ async function loadWorkers() {
 
     if (error) {
         console.error(error);
+        renderEmptyState(workerContainer, {
+            title: t("err_conn_title"),
+            message: t("err_conn_msg")
+        });
         return;
     }
 
-    workers = data || [];
+    allWorkers = data || [];
+    workersLoaded = true;
 
-    displayWorkers(workers);
+    if (liveWorkerCount) {
+        liveWorkerCount.textContent = String(allWorkers.length);
+    }
 
+    renderFeaturedWorkers();
 }
 
-// ----------------------------
-// Display Workers
-// ----------------------------
+function getSortedFeatured(list) {
+    return [...list].sort((a, b) => {
+        const verifiedDiff = Number(Boolean(b.verified)) - Number(Boolean(a.verified));
+        if (verifiedDiff !== 0) return verifiedDiff;
+        const ratingDiff = Number(b.rating || 0) - Number(a.rating || 0);
+        if (ratingDiff !== 0) return ratingDiff;
+        return Number(b.id || 0) - Number(a.id || 0);
+    });
+}
 
-function displayWorkers(workerList){
+function renderFeaturedWorkers() {
+    const filtered =
+        activeCategory === "all"
+            ? allWorkers
+            : allWorkers.filter(
+                  (w) =>
+                      String(w.profession || "").toLowerCase() ===
+                      activeCategory.toLowerCase()
+              );
+
+    if (featuredHeading) {
+        featuredHeading.textContent =
+            activeCategory === "all"
+                ? t("featured_title")
+                : t("featured_title_cat", { cat: translateProfession(activeCategory) });
+    }
+
+    if (!workersLoaded) return;
+
+    const displayList = getSortedFeatured(filtered).slice(0, 6);
 
     workerContainer.innerHTML = "";
 
-    if(workerList.length === 0){
-
-        workerContainer.appendChild(
-            emptyTemplate.content.cloneNode(true)
-        );
-
+    if (displayList.length === 0) {
+        const catLabel = translateProfession(activeCategory);
+        renderEmptyState(workerContainer, {
+            title:
+                activeCategory === "all"
+                    ? t("empty_home_title")
+                    : t("empty_cat_title", { cat: catLabel }),
+            message:
+                activeCategory === "all"
+                    ? t("empty_home_msg")
+                    : t("empty_cat_msg", { cat: catLabel }),
+            showReset: activeCategory !== "all",
+            onReset: () => selectCategory("all")
+        });
         return;
     }
 
-    workerList.forEach(worker=>{
-
-        const card=document.createElement("div");
-
-        card.className="worker-card";
-
-        card.innerHTML=`
-
-        <div class="verified">
-
-            <i class="fa-solid fa-circle-check"></i>
-
-            VERIFIED
-
-        </div>
-
-        <img class="worker-photo"
-        src="${worker.photo || 'images/default-profile.png'}">
-
-        <div class="worker-info">
-
-            <div class="worker-name">
-
-                ${worker.name}
-
-            </div>
-
-            <div class="profession">
-
-                ${worker.profession}
-
-            </div>
-
-            <div class="location">
-
-                <i class="fa-solid fa-location-dot"></i>
-
-                ${worker.location}
-
-            </div>
-
-            <div class="rating">
-
-                <i class="fa-solid fa-star"></i>
-
-                ${worker.rating || "0.0"}
-
-                <span class="review-count">
-
-                (${worker.reviews ? worker.reviews.length : 0} Reviews)
-
-                </span>
-
-            </div>
-
-            <div class="actions">
-
-                <a
-                class="call-btn"
-                href="tel:${worker.phone}">
-
-                <i class="fa-solid fa-phone"></i>
-
-                Call
-
-                </a>
-
-                <a
-                class="whatsapp-btn"
-                target="_blank"
-                href="https://wa.me/${worker.whatsapp}">
-
-                <i class="fa-brands fa-whatsapp"></i>
-
-                WhatsApp
-
-                </a>
-
-            </div>
-
-            <button
-            class="profile-btn"
-            onclick="openProfile('${worker.id}')">
-
-            <i class="fa-solid fa-user"></i>
-
-            View Profile
-
-            </button>
-
-        </div>
-
-        `;
-
-        workerContainer.appendChild(card);
-
+    displayList.forEach((worker) => {
+        workerContainer.appendChild(createWorkerCard(worker));
     });
 
+    observeReveals();
 }
 
-// ----------------------------
-// Search
-// ----------------------------
-
-function searchWorkers(){
-
-    const keyword=searchInput.value
-    .toLowerCase()
-    .trim();
-
-    const filtered=workers.filter(worker=>{
-
-        return(
-
-            worker.name.toLowerCase().includes(keyword)
-
-            ||
-
-            worker.profession.toLowerCase().includes(keyword)
-
-            ||
-
-            worker.location.toLowerCase().includes(keyword)
-
-        );
-
+function selectCategory(category) {
+    activeCategory = category;
+    categoryCards.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === category);
     });
-
-    displayWorkers(filtered);
-
+    renderFeaturedWorkers();
 }
 
-searchBtn.addEventListener("click",searchWorkers);
-
-searchInput.addEventListener("keyup",function(e){
-
-    if(e.key==="Enter"){
-
-        searchWorkers();
-
-    }
-
+categoryCards.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        selectCategory(btn.dataset.category);
+    });
 });
 
-// ----------------------------
-// Category Filter
-// ----------------------------
-
-categoryButtons.forEach(button=>{
-
-    button.addEventListener("click",()=>{
-
-        categoryButtons.forEach(btn=>{
-
-            btn.classList.remove("active");
-
-        });
-
-        button.classList.add("active");
-
-        const category=button.dataset.category;
-
-        if(category==="all"){
-
-            displayWorkers(workers);
-
-            return;
-
-        }
-
-        const filtered=workers.filter(worker=>{
-
-            return worker.profession===category;
-
-        });
-
-        displayWorkers(filtered);
-
+if (heroSearchForm) {
+    heroSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const params = new URLSearchParams();
+        const q = searchInput.value.trim();
+        const loc = locationInput.value.trim();
+        if (q) params.set("q", q);
+        if (loc) params.set("location", loc);
+        if (activeCategory !== "all") params.set("category", activeCategory);
+        const qs = params.toString();
+        window.location.href = qs ? `search.html?${qs}` : "search.html";
     });
-
-});
-
-// ----------------------------
-// Open Profile
-// ----------------------------
-
-function openProfile(id){
-
-    localStorage.setItem("selectedWorker",id);
-
-    window.location.href="profile.html";
-
 }
 
+function openProfile(id) {
+    openWorkerProfile(id);
+}
 
-
-// ----------------------------
-// First Load
-// ----------------------------
+onLanguageChange(() => {
+    renderFeaturedWorkers();
+});
 
 loadWorkers();

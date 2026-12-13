@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account Dashboard | WORKDIN</title>
+    <meta name="description" content="Manage your WORKDIN worker profile, update profession and mobile number, upload work photos, and view customer reviews.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="brand-mark">
+                    <img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN Logo">
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">WORKDIN</div>
+                    <span data-i18n="brand_tagline">Skilled Hands, Trusted Work</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="primaryNavLinks" aria-label="Main navigation">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="search.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_search">Find Workers</span></a>
+                <a href="register.html" class="nav-link"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav_register">Register</span></a>
+                <a href="account.html" class="nav-link active"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_account">My Account</span></a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span class="lang-label">తెలుగు</span>
+                </button>
+                <a href="register.html" class="btn btn-primary btn-sm btn-desktop-hide" data-i18n="nav_new_profile">New Profile</a>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= BANNER ================= -->
+    <section class="page-banner ambient-bg" style="padding-bottom:58px;">
+        <div class="container" style="position:relative; z-index:2;">
+            <span class="hero-badge" style="margin-bottom:12px;">
+                <i class="fa-solid fa-sliders"></i> <span data-i18n="acct_badge">Worker Dashboard</span>
+            </span>
+            <h1 data-i18n="acct_title">My WORKDIN Account</h1>
+            <p data-i18n="acct_desc">Update your details, upload photos of your work, check customer reviews, or manage your profile anytime.</p>
+        </div>
+    </section>
+
+    <main class="container" style="padding-bottom:68px;">
+
+        <!-- ================= LOGIN CARD (WHEN LOGGED OUT) ================= -->
+        <section id="loginView" class="panel-card" style="max-width:480px; margin:-28px auto 0; position:relative; z-index:10; display:none;">
+            <div style="text-align:center; margin-bottom:20px;">
+                <div style="width:58px; height:58px; border-radius:18px; background:var(--black); color:var(--gold-bright); border:1.5px solid rgba(244,200,87,0.5); display:inline-flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:10px;">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h2 style="font-size:23px; font-weight:800; color:var(--black);" data-i18n="login_title">Worker Account Sign In</h2>
+                <p style="font-size:14px; color:var(--text-muted); margin-top:4px;" data-i18n="login_sub">
+                    Enter the mobile number and password you used during registration.
+                </p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginPhone" data-i18n="login_phone">Registered Mobile Number</label>
+                    <input type="tel" id="loginPhone" class="input-control" inputmode="numeric" maxlength="10" data-i18n-placeholder="ph_phone" placeholder="10-digit mobile number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword" data-i18n="login_pwd">Profile Password</label>
+                    <input type="password" id="loginPassword" class="input-control" data-i18n-placeholder="login_pwd_ph" placeholder="Enter your profile password" required>
+                </div>
+
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-lg" style="width:100%;">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="login_btn">Open My Dashboard</span>
+                </button>
+            </form>
+
+            <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); text-align:center; font-size:14px; color:var(--text-muted);">
+                <span data-i18n="login_no_acct">Don't have a worker profile yet?</span>
+                <a href="register.html" style="color:var(--gold-deep); font-weight:800;" data-i18n="login_reg_link">Register Free</a>
+            </div>
+        </section>
+
+        <!-- ================= DASHBOARD SHELL (WHEN LOGGED IN) ================= -->
+        <section id="dashboardView" class="account-shell" style="display:none;">
+
+            <!-- SIDEBAR -->
+            <aside class="account-sidebar">
+                <div style="display:flex; align-items:center; gap:12px; padding-bottom:16px; margin-bottom:14px; border-bottom:1px solid var(--border);">
+                    <img id="dashAvatar" src="" alt="Account Avatar" style="width:56px; height:56px; border-radius:16px; object-fit:cover; background:var(--bg); border:2px solid rgba(212,158,42,0.5);">
+                    <div style="min-width:0;">
+                        <h2 id="dashName" style="font-size:17px; font-weight:800; color:var(--black); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Worker</h2>
+                        <span id="dashProfession" style="font-size:13px; font-weight:700; color:var(--gold-deep);">Profession</span>
+                    </div>
+                </div>
+
+                <button type="button" class="account-tab-btn active" data-tab="tabProfile">
+                    <i class="fa-solid fa-user-pen"></i> <span data-i18n="tab_profile">Edit Profile</span>
+                </button>
+                <button type="button" class="account-tab-btn" data-tab="tabPhotos">
+                    <i class="fa-regular fa-images"></i> <span data-i18n="tab_photos">Work Photos</span>
+                </button>
+                <button type="button" class="account-tab-btn" data-tab="tabReviews">
+                    <i class="fa-solid fa-star"></i> <span data-i18n="tab_reviews">Ratings &amp; Reviews</span>
+                </button>
+                <button type="button" class="account-tab-btn" data-tab="tabSecurity">
+                    <i class="fa-solid fa-shield-halved"></i> <span data-i18n="tab_security">Account &amp; Delete</span>
+                </button>
+
+                <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+
+                <a id="viewPublicProfileLink" href="profile.html" class="btn btn-outline btn-sm" style="width:100%; margin-bottom:8px;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="btn_view_public">View Public Profile</span>
+                </a>
+                <button type="button" id="signOutBtn" class="btn btn-sm" style="width:100%; background:var(--bg); color:var(--text-muted);">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_signout">Sign Out</span>
+                </button>
+            </aside>
+
+            <!-- TAB PANELS -->
+            <div>
+                <!-- TAB 1: EDIT PROFILE -->
+                <div id="tabProfile" class="account-panel active">
+                    <div class="panel-card">
+                        <div class="section-header" style="margin-bottom:20px;">
+                            <div>
+                                <h2 style="font-size:22px; font-weight:800; color:var(--black);" data-i18n="acct_edit_title">Edit Profile Information</h2>
+                                <p style="font-size:14px; color:var(--text-muted);" data-i18n="acct_edit_sub">Keep your profession, location, and mobile number up to date.</p>
+                            </div>
+                        </div>
+
+                        <form id="editProfileForm">
+                            <div class="form-group">
+                                <label data-i18n="lbl_photo">Profile Photo</label>
+                                <div class="photo-upload-row">
+                                    <img id="acctPhotoPreview" src="" alt="Profile Photo" class="photo-preview-circle">
+                                    <div>
+                                        <label for="acctPhotoInput" class="btn btn-outline btn-sm">
+                                            <i class="fa-solid fa-camera"></i> <span data-i18n="btn_change_photo">Change Photo</span>
+                                        </label>
+                                        <input type="file" id="acctPhotoInput" accept="image/*" hidden>
+                                        <p class="field-hint" style="margin-top:6px;" data-i18n="hint_portrait">Recommended: clear portrait photo.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="acctName"><span data-i18n="lbl_fullname">Full Name</span> <span class="req">*</span></label>
+                                    <input type="text" id="acctName" class="input-control" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="acctProfession"><span data-i18n="lbl_profession">Profession</span> <span class="req">*</span></label>
+                                    <input type="text" id="acctProfession" class="input-control" list="acctProfessionList" data-i18n-placeholder="ph_profession" placeholder="Select or type profession" required>
+                                    <datalist id="acctProfessionList">
+                                        <option value="Electrician">
+                                        <option value="Plumber">
+                                        <option value="Carpenter">
+                                        <option value="Mason">
+                                        <option value="Painter">
+                                        <option value="Welder">
+                                        <option value="Mechanic">
+                                        <option value="AC Technician">
+                                        <option value="Driver">
+                                        <option value="Gardener">
+                                        <option value="Tile Worker">
+                                        <option value="Blacksmith">
+                                        <option value="Cleaner">
+                                        <option value="Tailor">
+                                    </datalist>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="acctPhone"><span data-i18n="lbl_phone">Mobile Number</span> <span class="req">*</span></label>
+                                    <input type="tel" id="acctPhone" class="input-control" inputmode="numeric" maxlength="10" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="acctWhatsapp"><span data-i18n="lbl_whatsapp">WhatsApp Number</span> <span class="req">*</span></label>
+                                    <input type="tel" id="acctWhatsapp" class="input-control" inputmode="numeric" maxlength="10" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="acctLocation"><span data-i18n="lbl_location">Location (Village / Town)</span> <span class="req">*</span></label>
+                                    <input type="text" id="acctLocation" class="input-control" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="acctJobs" data-i18n="lbl_jobs_completed">Jobs Completed</label>
+                                    <input type="number" id="acctJobs" class="input-control" min="0">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="acctAbout" data-i18n="lbl_about">About Your Work</label>
+                                <textarea id="acctAbout" rows="4" class="input-control" data-i18n-placeholder="ph_about" placeholder="Describe your experience and skills..."></textarea>
+                            </div>
+
+                            <button type="submit" id="saveProfileBtn" class="btn btn-primary">
+                                <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btn_save_profile">Save Profile Changes</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB 2: WORK PHOTOS -->
+                <div id="tabPhotos" class="account-panel">
+                    <div class="panel-card">
+                        <div class="section-header" style="margin-bottom:16px;">
+                            <div>
+                                <h2 style="font-size:22px; font-weight:800; color:var(--black);" data-i18n="acct_photos_title">Previous Work Photos</h2>
+                                <p style="font-size:14px; color:var(--text-muted);" data-i18n="acct_photos_sub">Upload photos of your finished work so customers trust your craftsmanship.</p>
+                            </div>
+                        </div>
+
+                        <label for="acctGalleryInput" class="upload-dropzone" style="margin-top:0; margin-bottom:20px;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <strong style="font-size:16px; color:var(--black);" data-i18n="acct_photos_drop">Tap to Upload Work Photos</strong>
+                            <span class="field-hint" data-i18n="acct_photos_hint">Select one or more JPG/PNG images</span>
+                        </label>
+                        <input type="file" id="acctGalleryInput" accept="image/*" multiple hidden>
+
+                        <div id="acctGalleryGrid" class="gallery-grid">
+                            <!-- Populated by account.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: RATINGS & REVIEWS -->
+                <div id="tabReviews" class="account-panel">
+                    <div class="panel-card">
+                        <div class="section-header" style="margin-bottom:20px;">
+                            <div>
+                                <h2 style="font-size:22px; font-weight:800; color:var(--black);" data-i18n="acct_reviews_title">Your Ratings &amp; Customer Reviews</h2>
+                                <p style="font-size:14px; color:var(--text-muted);" data-i18n="acct_reviews_sub">Feedback submitted by customers on your WORKDIN profile.</p>
+                            </div>
+                        </div>
+
+                        <div class="reviews-layout">
+                            <div class="rating-summary-box">
+                                <div id="acctRatingVal" class="rating-big">0.0</div>
+                                <div id="acctRatingStars" style="color:var(--gold); font-size:18px; margin:8px 0;"></div>
+                                <p id="acctReviewCount" style="font-size:14px; color:var(--text-muted); font-weight:600;">0 Reviews</p>
+
+                                <div class="rating-bars">
+                                    <div class="bar-row"><span>5 ★</span><div class="bar-track"><div id="acctBar5" class="bar-fill"></div></div></div>
+                                    <div class="bar-row"><span>4 ★</span><div class="bar-track"><div id="acctBar4" class="bar-fill"></div></div></div>
+                                    <div class="bar-row"><span>3 ★</span><div class="bar-track"><div id="acctBar3" class="bar-fill"></div></div></div>
+                                    <div class="bar-row"><span>2 ★</span><div class="bar-track"><div id="acctBar2" class="bar-fill"></div></div></div>
+                                    <div class="bar-row"><span>1 ★</span><div class="bar-track"><div id="acctBar1" class="bar-fill"></div></div></div>
+                                </div>
+                            </div>
+
+                            <div id="acctReviewsList" class="review-list">
+                                <!-- Populated by account.js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: ACCOUNT & DELETE -->
+                <div id="tabSecurity" class="account-panel">
+                    <div class="panel-card" style="margin-bottom:20px;">
+                        <h2 style="font-size:20px; font-weight:800; color:var(--black); margin-bottom:6px;" data-i18n="acct_pwd_title">Change Profile Password</h2>
+                        <p style="font-size:14px; color:var(--text-muted); margin-bottom:18px;" data-i18n="acct_pwd_sub">Update the password used to access your WORKDIN account.</p>
+
+                        <form id="changePasswordForm" class="form-grid-2">
+                            <div class="form-group">
+                                <label for="currentPwd" data-i18n="lbl_cur_pwd">Current Password</label>
+                                <input type="password" id="currentPwd" class="input-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPwd" data-i18n="lbl_new_pwd">New Password</label>
+                                <input type="password" id="newPwd" class="input-control" minlength="4" required>
+                            </div>
+                            <div style="grid-column:1/-1;">
+                                <button type="submit" class="btn btn-outline">
+                                    <i class="fa-solid fa-key"></i> <span data-i18n="btn_update_pwd">Update Password</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel-card danger-zone">
+                        <h2 style="font-size:20px; font-weight:800; color:var(--red); margin-bottom:6px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="acct_del_title">Delete Worker Profile</span>
+                        </h2>
+                        <p style="font-size:14.5px; color:var(--text-muted); margin-bottom:16px;" data-i18n="acct_del_desc">
+                            Permanently remove your profile, photos, and reviews from WORKDIN. You can always register again later for free.
+                        </p>
+                        <button type="button" id="openDeleteAccountBtn" class="btn btn-danger">
+                            <i class="fa-solid fa-trash"></i> <span data-i18n="btn_del_profile">Delete My Profile</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ================= IMAGE LIGHTBOX ================= -->
+    <div id="acctLightbox" class="image-lightbox" role="dialog" aria-modal="true">
+        <button type="button" id="closeAcctLightbox" class="lightbox-close" aria-label="Close">&times;</button>
+        <img id="acctLightboxImg" src="" alt="Work Photo Preview">
+    </div>
+
+    <!-- ================= DELETE CONFIRMATION MODAL ================= -->
+    <div id="acctDeleteModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 style="font-size:20px; font-weight:800; color:var(--red); display:flex; align-items:center; gap:9px;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="acct_del_modal_title">Confirm Profile Deletion</span>
+                </h3>
+                <button type="button" id="closeAcctDeleteModal" class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:16px;" data-i18n="acct_del_modal_desc">
+                Are you sure you want to permanently delete your worker profile? All your gallery photos and customer reviews will be removed.
+            </p>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" id="cancelAcctDeleteBtn" class="btn btn-outline btn-sm" data-i18n="btn_keep_profile">Keep Profile</button>
+                <button type="button" id="confirmAcctDeleteBtn" class="btn btn-danger btn-sm" data-i18n="btn_yes_delete">Yes, Delete Permanently</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span data-i18n="footer_copy">&copy; 2026 WORKDIN. Free Local Worker Marketplace.</span>
+                <div style="display:flex; gap:18px;">
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="search.html" data-i18n="nav_search">Find Workers</a>
+                    <a href="register.html" data-i18n="nav_register">Register</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MOBILE BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">Home</span>
+        </a>
+        <a href="search.html">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="nav_search_short">Search</span>
+        </a>
+        <a href="register.html">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="nav_register">Register</span>
+        </a>
+        <a href="account.html" class="active">
+            <i class="fa-solid fa-circle-user"></i>
+            <span data-i18n="nav_account_short">Account</span>
+        </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="account.js"></script>
+</body>
+
+</html>

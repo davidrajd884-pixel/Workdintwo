@@ -2,320 +2,281 @@
 <html lang="en">
 
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Register Worker | WORKDIN</title>
-
-<link rel="stylesheet" href="cssregister.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register as a Worker — 100% Free | WORKDIN</title>
+    <meta name="description" content="Create your free WORKDIN worker profile so local customers can find, call, and WhatsApp you directly.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-
-<div class="logo">
-
-<img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN">
-
-<div>
-
-<h1>WORKDIN</h1>
-
-<p>Worker Registration</p>
-
-</div>
-
-</div>
-
-</header>
-  <section class="hero">
-
-    <div class="hero-content">
-
-        <h1>Register as a Worker</h1>
-
-        <p>Create your profile and get more work opportunities</p>
-
-    </div>
-
-</section>
-
-<section class="register-container">
-  <div class="register-left">
-
-<div class="register-card">
-
-<h2>
-
-<i class="fa-solid fa-user-plus"></i>
-
-Register as Worker
-
-</h2>
-
-<p class="subtitle">
-
-Fill in your details to become visible to customers.
-
-</p>
-
-<form id="workerForm">
-
-<div class="form-group">
-
-<label>Full Name</label>
-
-<input
-type="text"
-id="name"
-placeholder="Enter your full name"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label>Profession</label>
-<input
-type="text"
-id="profession"
-list="professionList"
-placeholder="Select or type your profession"
-required>
-
-<datalist id="professionList">
-
-<option value="Electrician">
-<option value="Plumber">
-<option value="Carpenter">
-<option value="Mason">
-<option value="Painter">
-<option value="Welder">
-<option value="Mechanic">
-<option value="AC Technician">
-<option value="Driver">
-<option value="Gardener">
-<option value="Tile Worker">
-<option value="Blacksmith">
-<option value="Cleaner">
-<option value="Water Supplier">
-<option value="Tailor">
-<option value="Cook">
-<option value="Security Guard">
-<option value="House Keeper">
-<option value="Farm Worker">
-
-</datalist>
-
-</div>
-
-<div class="form-group">
-
-<label>Mobile Number</label>
-
-<input
-type="tel"
-id="phone"
-placeholder="10 digit mobile number"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label>WhatsApp Number</label>
-
-<input
-type="tel"
-id="whatsapp"
-placeholder="WhatsApp number"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label>Village / Town</label>
-
-<input
-type="text"
-id="location"
-placeholder="Enter your location"
-required>
-
-</div>
-
-<div class="form-group">
-
-<label>About Yourself</label>
-
-<textarea
-id="about"
-rows="5"
-placeholder="Write about your experience..."></textarea>
-  <div class="input-group">
-    <label>Create Profile Password</label>
-
-    <input
-        type="password"
-        id="password"
-        placeholder="Create a password"
-        required>
-</div>
-<div class="form-group">
-
-<label>Profile Photo</label>
-
-<input
-type="file"
-id="image"
-accept="image/*">
-
-</div>
-
-<div class="preview">
-
-<img
-id="previewImage"
-src="images/default-profile.png"
-alt="Preview">
-
-</div>
-
-<button
-type="submit"
-class="register-btn">
-
-<i class="fa-solid fa-floppy-disk"></i>
-
-Register Worker
-
-</button>
-</form>
-
-</div>
-
-</div>
-  <div class="register-right">
-
-<div class="benefits">
-
-<h2>
-<i class="fa-solid fa-star"></i>
-Benefits of Joining
-</h2>
-
-<div class="benefit">
-
-<h3>
-<i class="fa-solid fa-briefcase"></i>
-Get More Work
-</h3>
-
-<p>
-Connect with people looking for skilled workers in your area.
-</p>
-
-</div>
-
-<div class="benefit">
-
-<h3>
-<i class="fa-solid fa-shield-halved"></i>
-Verified Profile
-</h3>
-
-<p>
-Build trust with a verified worker profile.
-</p>
-
-</div>
-
-<div class="benefit">
-
-<h3>
-<i class="fa-solid fa-indian-rupee-sign"></i>
-Better Opportunities
-</h3>
-
-<p>
-Receive more calls and grow your business.
-</p>
-
-</div>
-
-<div class="benefit">
-
-<h3>
-<i class="fa-solid fa-star"></i>
-Grow Your Reputation
-</h3>
-
-<p>
-Get ratings and reviews from satisfied customers.
-</p>
-
-</div>
-
-<hr>
-
-<h2>
-
-<i class="fa-solid fa-circle-info"></i>
-
-Guidelines
-
-</h2>
-
-<ul>
-
-<li>✔ Provide correct and genuine information.</li>
-
-<li>✔ Use a clear profile photo.</li>
-
-<li>✔ You can update your profile anytime.</li>
-
-<li>✔ One worker can register only once.</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</section>
-
-<nav class="bottom-nav">
-
-<a href="index.html">
-
-<i class="fa-solid fa-house"></i>
-
-<span>Home</span>
-
-</a>
-
-<a
-href="register.html"
-class="active">
-
-<i class="fa-solid fa-user-plus"></i>
-
-<span>Register</span>
-
-</a>
-
-</nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="register.js"></script>
-
+    <!-- ================= NAVBAR ================= -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="brand-mark">
+                    <img src="WhatsApp Image 2026-06-29 at 10.58.17 PM.jpeg" alt="WORKDIN Logo">
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">WORKDIN</div>
+                    <span data-i18n="brand_tagline">Skilled Hands, Trusted Work</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="primaryNavLinks" aria-label="Main navigation">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="search.html" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_search">Find Workers</span></a>
+                <a href="register.html" class="nav-link active"><i class="fa-solid fa-user-plus"></i> <span data-i18n="nav_register">Register</span></a>
+                <a href="account.html" class="nav-link"><i class="fa-solid fa-circle-user"></i> <span data-i18n="nav_account">My Account</span></a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="lang-toggle-btn" data-lang-toggle aria-label="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span class="lang-label">తెలుగు</span>
+                </button>
+                <a href="account.html" class="btn btn-glass btn-sm btn-desktop-hide" data-i18n="nav_already_reg">Already Registered?</a>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= BANNER ================= -->
+    <section class="page-banner ambient-bg" style="padding-bottom:58px;">
+        <div class="container" style="position:relative; z-index:2;">
+            <span class="hero-badge" style="margin-bottom:12px;">
+                <i class="fa-solid fa-indian-rupee-sign"></i> <span data-i18n="reg_badge">Free Worker Registration</span>
+            </span>
+            <h1 data-i18n="reg_title">Create Your Free Worker Profile</h1>
+            <p data-i18n="reg_desc">Get discovered by local customers in your village or town — zero fees, zero commission, direct calls.</p>
+        </div>
+    </section>
+
+    <!-- ================= REGISTRATION FORM + BENEFITS ================= -->
+    <main class="container" style="padding-bottom:68px;">
+        <div class="register-layout">
+
+            <!-- FORM CARD -->
+            <section class="panel-card">
+                <h2 style="font-size:24px; font-weight:800; color:var(--black); margin-bottom:6px;" data-i18n="reg_card_title">
+                    Worker Details
+                </h2>
+                <p style="color:var(--text-muted); font-size:14.5px; margin-bottom:22px;" data-i18n="reg_card_sub">
+                    Fill in your details below so customers near you can reach you directly.
+                </p>
+
+                <form id="workerForm" novalidate>
+                    <div class="form-group">
+                        <label for="name"><span data-i18n="lbl_fullname">Full Name</span> <span class="req">*</span></label>
+                        <input type="text" id="name" class="input-control" data-i18n-placeholder="ph_fullname" placeholder="e.g. Ramesh Kumar" required>
+                        <div class="field-error" id="errName"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profession"><span data-i18n="lbl_profession">Profession / Skill</span> <span class="req">*</span></label>
+                        <input
+                            type="text"
+                            id="profession"
+                            class="input-control"
+                            list="professionList"
+                            data-i18n-placeholder="ph_profession"
+                            placeholder="Select a profession or type your own"
+                            required>
+                        <datalist id="professionList">
+                            <option value="Electrician">
+                            <option value="Plumber">
+                            <option value="Carpenter">
+                            <option value="Mason">
+                            <option value="Painter">
+                            <option value="Welder">
+                            <option value="Mechanic">
+                            <option value="AC Technician">
+                            <option value="Driver">
+                            <option value="Gardener">
+                            <option value="Tile Worker">
+                            <option value="Blacksmith">
+                            <option value="Cleaner">
+                            <option value="Water Supplier">
+                            <option value="Tailor">
+                            <option value="Cook">
+                            <option value="Security Guard">
+                            <option value="House Keeper">
+                            <option value="Farm Worker">
+                        </datalist>
+
+                        <div class="shortcut-chips" style="padding-top:8px;" id="quickProfChips">
+                            <button type="button" class="chip-btn" data-prof="Electrician" data-i18n="prof_Electrician">Electrician</button>
+                            <button type="button" class="chip-btn" data-prof="Plumber" data-i18n="prof_Plumber">Plumber</button>
+                            <button type="button" class="chip-btn" data-prof="Carpenter" data-i18n="prof_Carpenter">Carpenter</button>
+                            <button type="button" class="chip-btn" data-prof="Mason" data-i18n="prof_Mason">Mason</button>
+                            <button type="button" class="chip-btn" data-prof="Painter" data-i18n="prof_Painter">Painter</button>
+                            <button type="button" class="chip-btn" data-prof="Mechanic" data-i18n="prof_Mechanic">Mechanic</button>
+                        </div>
+                        <span class="field-hint" data-i18n="hint_profession">Not listed? Simply type your custom profession above.</span>
+                        <div class="field-error" id="errProfession"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location"><span data-i18n="lbl_location">Village / Town / Area</span> <span class="req">*</span></label>
+                        <input type="text" id="location" class="input-control" data-i18n-placeholder="ph_location" placeholder="e.g. Rampur, Sector 4, or District name" required>
+                        <div class="field-error" id="errLocation"></div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="phone"><span data-i18n="lbl_phone">Mobile Number</span> <span class="req">*</span></label>
+                            <input type="tel" id="phone" class="input-control" inputmode="numeric" maxlength="10" data-i18n-placeholder="ph_phone" placeholder="10-digit mobile number" required>
+                            <div class="field-error" id="errPhone"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp"><span data-i18n="lbl_whatsapp">WhatsApp Number</span> <span class="req">*</span></label>
+                            <input type="tel" id="whatsapp" class="input-control" inputmode="numeric" maxlength="10" data-i18n-placeholder="ph_whatsapp" placeholder="10-digit WhatsApp number" required>
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="sameAsMobile" checked>
+                                <span data-i18n="lbl_same_mobile">Same as mobile number</span>
+                            </label>
+                            <div class="field-error" id="errWhatsapp"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="about" data-i18n="lbl_about">About Your Work (Optional)</label>
+                        <textarea id="about" rows="3" class="input-control" data-i18n-placeholder="ph_about" placeholder="Share your years of experience, tools, or specialties..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><span data-i18n="lbl_password">Create Profile Password</span> <span class="req">*</span></label>
+                        <div style="position:relative;">
+                            <input type="password" id="password" class="input-control" data-i18n-placeholder="ph_password" placeholder="At least 4 characters (used to edit My Account)" required style="padding-right:46px;">
+                            <button type="button" id="togglePasswordBtn" aria-label="Show password" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:16px;">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="field-error" id="errPassword"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="lbl_photo">Profile Photo (Optional)</label>
+                        <div class="photo-upload-row">
+                            <img id="previewImage" src="" alt="Profile Photo Preview" class="photo-preview-circle">
+                            <div style="flex:1; min-width:190px;">
+                                <label for="image" class="btn btn-outline btn-sm" style="margin-bottom:6px;">
+                                    <i class="fa-solid fa-camera"></i> <span data-i18n="btn_choose_photo">Choose Photo</span>
+                                </label>
+                                <button type="button" id="clearPhotoBtn" class="btn btn-sm" style="background:transparent; color:var(--text-muted); display:none;" data-i18n="btn_remove_photo">
+                                    Remove
+                                </button>
+                                <input type="file" id="image" accept="image/*" hidden>
+                                <p class="field-hint" data-i18n="hint_photo">A clear face photo builds customer trust. Automatically optimized for fast upload.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitRegisterBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:8px;">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span data-i18n="btn_register_submit">Register Worker — 100% Free</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- BENEFITS SIDEBAR -->
+            <aside class="benefits-card reveal">
+                <span class="hero-badge" style="margin-bottom:14px;">
+                    <i class="fa-solid fa-star"></i> <span data-i18n="why_badge">Why Join WORKDIN?</span>
+                </span>
+                <h2 style="font-size:24px; font-weight:800; line-height:1.25;" data-i18n="why_title">
+                    Grow Your Local Work &amp; Income
+                </h2>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                    <div>
+                        <h3 style="font-size:16px; font-weight:700;" data-i18n="why_1_t">Direct Customer Calls</h3>
+                        <p style="font-size:13.5px; color:var(--silver);" data-i18n="why_1_d">Customers call or WhatsApp you directly without any middleman.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div>
+                        <h3 style="font-size:16px; font-weight:700;" data-i18n="why_2_t">100% Free Forever</h3>
+                        <p style="font-size:13.5px; color:var(--silver);" data-i18n="why_2_d">Keep 100% of what you earn. No registration fee or commission.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fa-solid fa-images"></i></div>
+                    <div>
+                        <h3 style="font-size:16px; font-weight:700;" data-i18n="why_3_t">Showcase Your Work</h3>
+                        <p style="font-size:13.5px; color:var(--silver);" data-i18n="why_3_d">Upload photos of previous jobs and collect honest customer reviews.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <div>
+                        <h3 style="font-size:16px; font-weight:700;" data-i18n="why_4_t">Edit Anytime in My Account</h3>
+                        <p style="font-size:13.5px; color:var(--silver);" data-i18n="why_4_d">Update your location, mobile number, or profession whenever you need.</p>
+                    </div>
+                </div>
+
+                <hr style="border:none; border-top:1px solid rgba(255,255,255,0.14); margin:24px 0;">
+
+                <p style="font-size:13.5px; color:var(--silver); margin-bottom:12px;" data-i18n="why_existing_q">
+                    Already created a profile earlier?
+                </p>
+                <a href="account.html" class="btn btn-glass btn-sm" style="width:100%;">
+                    <i class="fa-solid fa-circle-user"></i> <span data-i18n="why_goto_acct">Go to My Account</span>
+                </a>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom" style="padding-top:0;">
+                <span data-i18n="footer_copy">&copy; 2026 WORKDIN. Free Local Worker Marketplace.</span>
+                <div style="display:flex; gap:18px;">
+                    <a href="index.html" data-i18n="nav_home">Home</a>
+                    <a href="search.html" data-i18n="nav_search">Find Workers</a>
+                    <a href="account.html" data-i18n="nav_account">My Account</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MOBILE BOTTOM NAV ================= -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">Home</span>
+        </a>
+        <a href="search.html">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="nav_search_short">Search</span>
+        </a>
+        <a href="register.html" class="active">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-i18n="nav_register">Register</span>
+        </a>
+        <a href="account.html">
+            <i class="fa-solid fa-circle-user"></i>
+            <span data-i18n="nav_account_short">Account</span>
+        </a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="i18n.js"></script>
+    <script src="ui.js"></script>
+    <script src="register.js"></script>
 </body>
 
 </html>
